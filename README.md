@@ -1,7 +1,5 @@
-# AA-AGC
-
-Reproduction code for Figure 1 of *Coverage- and Assignment-Aware Approximate
-Gradient Coding: Optimal Error–Delay Tradeoffs*.
+# Reproduction code for Figure 1 of Coverage- and Assignment-Aware
+Approximate Gradient Coding
 
 ![Figure 1](figure/fig1.png)
 
@@ -69,6 +67,6 @@ The three compared constructions in `src/gradient_coding/benchmarks/` are
 or figure was copied from either source, and each module cites the section or
 theorem it implements. Full bibliographic detail, and an explicit statement that
 the Apache licence does not extend to the original authors of those
-constructions, is in [NOTICE](NOTICE) — together with a note on why the PR-GC
-series contributes only the three operating points its source construction
-admits under this setting.
+constructions, is in [NOTICE](NOTICE) — together with a note on why the
+PR-GC series contributes only the three operating points its source
+construction admits under this setting.
