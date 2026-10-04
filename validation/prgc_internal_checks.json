@@ -1,0 +1,78 @@
+{
+  "assignment_sha256": "9f4b7cb61ba5c1f84f973f9663589ca4d7287dc874ac6ee3144bb3c80c4ed136",
+  "inadmissible": [
+    {
+      "beta": 1,
+      "s": 14
+    },
+    {
+      "beta": 2,
+      "s": 13
+    },
+    {
+      "beta": 3,
+      "s": 12
+    }
+  ],
+  "non_comparable": [
+    {
+      "beta": 5,
+      "m": 2,
+      "s": 10
+    },
+    {
+      "beta": 6,
+      "m": 2,
+      "s": 9
+    },
+    {
+      "beta": 7,
+      "m": 2,
+      "s": 8
+    },
+    {
+      "beta": 9,
+      "m": 2,
+      "s": 6
+    },
+    {
+      "beta": 10,
+      "m": 2,
+      "s": 5
+    },
+    {
+      "beta": 11,
+      "m": 2,
+      "s": 4
+    }
+  ],
+  "settings": {
+    "beta=12": {
+      "delay": 2.2698773448773446,
+      "error_spread": 0.0,
+      "j": 9,
+      "normalized_error": 0.0,
+      "s": 3,
+      "subsets": 220,
+      "unnormalized_error_diagnostic": 0.0
+    },
+    "beta=4": {
+      "delay": 1.0833333333333335,
+      "error_spread": 2.7755575615628914e-17,
+      "j": 1,
+      "normalized_error": 0.16666666666666669,
+      "s": 11,
+      "subsets": 12,
+      "unnormalized_error_diagnostic": 0.05555555555555555
+    },
+    "beta=8": {
+      "delay": 1.5103535353535356,
+      "error_spread": 6.938893903907228e-18,
+      "j": 5,
+      "normalized_error": 0.04166666666666667,
+      "s": 7,
+      "subsets": 792,
+      "unnormalized_error_diagnostic": 0.027777777777777776
+    }
+  }
+}

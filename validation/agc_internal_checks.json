@@ -1,0 +1,103 @@
+{
+  "assignment_sha256": "9f4b7cb61ba5c1f84f973f9663589ca4d7287dc874ac6ee3144bb3c80c4ed136",
+  "j1_worker_checks": {
+    "worker 1": "ok",
+    "worker 10": "ok",
+    "worker 11": "ok",
+    "worker 12": "ok",
+    "worker 2": "ok",
+    "worker 3": "ok",
+    "worker 4": "ok",
+    "worker 5": "ok",
+    "worker 6": "ok",
+    "worker 7": "ok",
+    "worker 8": "ok",
+    "worker 9": "ok"
+  },
+  "per_j": {
+    "1": {
+      "delay": 1.0833333333333335,
+      "normalization_constrained_optimal_decoder_error": 0.1666666666666667,
+      "normalized_linear_decoder_error": 0.1666666666666667,
+      "subset_probability_sum": 1.0,
+      "subsets": 12
+    },
+    "2": {
+      "delay": 1.1742424242424243,
+      "normalization_constrained_optimal_decoder_error": 0.07575757575757576,
+      "normalized_linear_decoder_error": 0.07575757575757579,
+      "subset_probability_sum": 1.0,
+      "subsets": 66
+    },
+    "3": {
+      "delay": 1.2742424242424244,
+      "normalization_constrained_optimal_decoder_error": 0.03839500173739306,
+      "normalized_linear_decoder_error": 0.045454545454545456,
+      "subset_probability_sum": 1.0,
+      "subsets": 220
+    },
+    "4": {
+      "delay": 1.3853535353535356,
+      "normalization_constrained_optimal_decoder_error": 0.021123065611083267,
+      "normalized_linear_decoder_error": 0.030303030303030307,
+      "subset_probability_sum": 1.0,
+      "subsets": 495
+    },
+    "5": {
+      "delay": 1.5103535353535356,
+      "normalization_constrained_optimal_decoder_error": 0.011807442323706466,
+      "normalized_linear_decoder_error": 0.021212121212121213,
+      "subset_probability_sum": 1.0,
+      "subsets": 792
+    },
+    "6": {
+      "delay": 1.6532106782106784,
+      "normalization_constrained_optimal_decoder_error": 0.006169755438701952,
+      "normalized_linear_decoder_error": 0.015151515151515152,
+      "subset_probability_sum": 1.0,
+      "subsets": 924
+    },
+    "7": {
+      "delay": 1.8198773448773449,
+      "normalization_constrained_optimal_decoder_error": 0.002702817512600122,
+      "normalized_linear_decoder_error": 0.01082251082251082,
+      "subset_probability_sum": 1.0,
+      "subsets": 792
+    },
+    "8": {
+      "delay": 2.019877344877345,
+      "normalization_constrained_optimal_decoder_error": 0.0007733585858585859,
+      "normalized_linear_decoder_error": 0.007575757575757577,
+      "subset_probability_sum": 1.0,
+      "subsets": 495
+    },
+    "9": {
+      "delay": 2.2698773448773446,
+      "normalization_constrained_optimal_decoder_error": 8.038744045602123e-32,
+      "normalized_linear_decoder_error": 0.005050505050505051,
+      "subset_probability_sum": 1.0,
+      "subsets": 220
+    },
+    "10": {
+      "delay": 2.603210678210678,
+      "normalization_constrained_optimal_decoder_error": 5.211683152538793e-32,
+      "normalized_linear_decoder_error": 0.0030303030303030303,
+      "subset_probability_sum": 1.0,
+      "subsets": 66
+    },
+    "11": {
+      "delay": 3.103210678210678,
+      "normalization_constrained_optimal_decoder_error": 4.078156657239972e-32,
+      "normalized_linear_decoder_error": 0.001377410468319559,
+      "subset_probability_sum": 1.0,
+      "subsets": 12
+    },
+    "12": {
+      "delay": 4.103210678210678,
+      "normalization_constrained_optimal_decoder_error": 9.244463733058732e-33,
+      "normalized_linear_decoder_error": 0.0,
+      "subset_probability_sum": 1.0,
+      "subsets": 1
+    }
+  }
+}

@@ -1,0 +1,13 @@
+method,j,stragglers,expected_delay,expected_coefficient_error,plot_in_main_figure,exclusion_reason
+normalization_constrained_optimal_decoder,1,11,1.0833333333333335,0.16666666666666671,true,
+normalization_constrained_optimal_decoder,2,10,1.1742424242424243,0.07575757575757576,true,
+normalization_constrained_optimal_decoder,3,9,1.2742424242424244,0.038395001737393061,true,
+normalization_constrained_optimal_decoder,4,8,1.3853535353535356,0.021123065611083267,true,
+normalization_constrained_optimal_decoder,5,7,1.5103535353535356,0.011807442323706466,true,
+normalization_constrained_optimal_decoder,6,6,1.6532106782106784,0.0061697554387019522,true,
+normalization_constrained_optimal_decoder,7,5,1.8198773448773449,0.0027028175126001218,true,
+normalization_constrained_optimal_decoder,8,4,2.019877344877345,0.00077335858585858585,true,
+normalization_constrained_optimal_decoder,9,3,2.2698773448773446,8.0387440456021227e-32,true,
+normalization_constrained_optimal_decoder,10,2,2.6032106782106781,5.2116831525387931e-32,false,dominated_after_first_zero_error
+normalization_constrained_optimal_decoder,11,1,3.1032106782106781,4.0781566572399719e-32,false,dominated_after_first_zero_error
+normalization_constrained_optimal_decoder,12,0,4.1032106782106776,9.2444637330587321e-33,false,dominated_after_first_zero_error

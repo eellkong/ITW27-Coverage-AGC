@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aa-agc"
+version = "1.0.0"
+description = "AA-AGC: coverage- and assignment-aware approximate gradient coding; exact CT/AA stopping policies and the Figure 1 reproduction"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "llk" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.6",
+]
+
+[project.urls]
+Repository = "https://github.com/eellkong/AA-AGC"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Installation is OPTIONAL.  The pipeline is designed to run from a fresh
+# clone with nothing installed:
+#
+#     bash reproduce.sh
+#
+# which sets PYTHONPATH=src itself.  `pip install -e .` only matters if you want
+# to `import gradient_coding` from your own scripts.

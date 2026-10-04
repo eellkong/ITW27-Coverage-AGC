@@ -1,0 +1,96 @@
+{
+  "package": "AA-AGC",
+  "purpose": "Consecutive-cyclic Figure 1 of the coverage- and assignment-aware approximate gradient coding paper. Single source of truth for every numerical parameter.",
+  "system": {
+    "M": 12,
+    "K": 12,
+    "d": 4,
+    "r": 4,
+    "rho": 1.0,
+    "mu": 1.0,
+    "b_min": 4,
+    "note": "regular redundant assignment: every worker holds d blocks, every block is held by r workers, Md = Kr. Worker times T_m = rho + X_m with X_m iid Exp(mu)."
+  },
+  "assignment": {
+    "type": "consecutive cyclic",
+    "definition": "worker m covers blocks {m, m+1, m+2, m+3} mod 12",
+    "file": "data/cyclic_assignment_M12_K12_d4.csv",
+    "sha256": "9f4b7cb61ba5c1f84f973f9663589ca4d7287dc874ac6ee3144bb3c80c4ed136",
+    "note": "The engine ALWAYS reads this file and asserts it equals the closed form. Do not hand-edit."
+  },
+  "coverage_triggered": {
+    "thresholds": "every integer b = b_min..K, i.e. b = 4,5,...,12",
+    "stop_rule": "stop at the first j with |C(S_j)| >= b",
+    "error_at_stop": "1/|C(S_j)| - 1/K, using the REALIZED coverage (terminal overshoot above b is retained, never 1/b - 1/K)",
+    "expected_delay": "rho + E[sum_{j=0}^{J-1} 1/(mu*(M-j))]; rho counted exactly once"
+  },
+  "assignment_aware": {
+    "weight": "min_pi lambda*E[e] + (1-lambda)*E[tau], lambda in (0,1)",
+    "b_min_for_aa": 4,
+    "b_min_note": "The AA sweep uses the SAME b_min = 4 as CT. The paper's Fig. 1 must state this explicitly; the AA leftmost operating point coincides with the CT b=4 point.",
+    "published_grid": "uniform lambda_q = q/L, q = 1..L-1",
+    "published_L": 10000,
+    "published_step_size": 0.0001,
+    "validation_only_L": [100000, 1000000],
+    "tie_break": "canonical: prefer stop at equality (lambda*e <= continue)",
+    "post_processing": [
+      "deduplicate operating points",
+      "lower convex hull = supported vertices",
+      "connect adjacent supported vertices by protocol-level randomization"
+    ],
+    "audit_only_exact_method": "affine-breakpoint enumeration of the same Bellman recursion (--mode vertices-json); audit reference only, NOT the published construction"
+  },
+  "benchmarks": {
+    "convention": "every plotted method uses the same aggregate-coefficient feasible set: a_k = 0 for unavailable blocks, sum_k a_k = 1, e(a) = ||a - (1/K)1_K||_2^2",
+    "expected_error": "exact average over all binom(M,j) size-j fastest-worker subsets; no Monte Carlo in any data file",
+    "expected_delay": "rho + (H_M - H_{M-j})/mu",
+    "index": "j = number of fastest workers used for decoding",
+    "zero_tolerance": 1e-12,
+    "post_zero_rule": "each method is displayed only up to and including its first zero-error point; later zero-error points at larger delay are dominated and excluded (affects AGC-OD j = 10,11,12)",
+    "methods": {
+      "AGC-LD": {
+        "source": "Raviv et al., IEEE Trans. Inf. Theory 66(12):7475-7494, 2020, Sec. VI eq. (4) (linear decoder a(K) = 1 + u_K) with B = A_G/d; Sec. VII-A 'linear decoder'",
+        "plotted_vector": "a_LD(S) = (M/(j*d)) * c_S normalized by its own sum, where c_S[k] = #{m in S : k in A_m}; on a cyclic assignment this is proportional to the distinct-block coverage counts",
+        "complexity": "O(M)"
+      },
+      "AGC-OD": {
+        "source": "same reference, Sec. VII-A 'optimal decoder': least-squares argmin_a ||a B(S,:) - 1_K||, solved by the row-space projection P_S(1)",
+        "plotted_vector": "v* = P_S(1_K) / ||P_S(1_K)||_2^2, restricted to mass 1",
+        "complexity": "O(M^3)",
+        "note": "the optimal decoder has NO theoretical guarantee in the source paper; the comparison is empirical"
+      },
+      "PR-GC": {
+        "source": "Sarmasarkar et al., IEEE Trans. Commun. 71(2):644-659, 2023, Sec. V Def. 5 + Thm. 4 (m = 1)",
+        "admissible": "r = s + 1 + beta - n must equal d = 4 AND r must divide beta = ceil(alpha*n). For M=K=12, d=4 this leaves exactly (beta, s, j) = (4,11,1), (8,7,5), (12,3,9)",
+        "plotted_vector": "a = (1/q) * 1_I where I is the recovered block set, |I| = q = beta",
+        "complexity": "backtracking search for beta/r workers with pairwise disjoint cyclic block sets"
+      }
+    }
+  },
+  "figure": {
+    "canonical": "figure/fig1.pdf and figure/fig1.png",
+    "accepted_figure_png_sha256": "1a97657ae281838f04be536cb6018c9153ca0b6cda04bc253d27c598eb6bc23a",
+    "accepted_pdf_sha256_masked": "ac2a96fd79032e01aa105c2012dc4977beda04d21a65382b54800a61fa8a0c38",
+    "pdf_hash_note": "the PDF carries a run-varying /CreationDate, so its accepted hash is computed after masking /CreationDate and /ModDate; see src/validate.py V5",
+    "baseline": "REMOVED 2026-10-04. The accepted figure hashes now live in this config (accepted_figure_png_sha256, accepted_pdf_sha256_masked) and in expected_outputs.sha256, so no copy of the previously accepted image is kept.",
+    "inset_rule": "single_AA: adjacent CT intervals containing EXACTLY ONE strictly-interior AA point strictly below the CT randomization chord (tolerance 1e-12); the candidate with the largest vertical separation is selected",
+    "inset_padding": {"x_fraction_of_interval": 0.05, "y_fraction_of_span": 0.10},
+    "inset_axes_rect": [0.31, 0.36, 0.65, 0.58],
+    "legend_order": ["AA", "CT", "PR-GC", "AGC-OD", "AGC-LD"],
+    "figure_size_inches": [7.6, 5.9],
+    "dpi": 300
+  },
+  "tolerances": {
+    "coincidence_abs": 1e-12,
+    "vertex_match_abs": 1e-12,
+    "numeric_bitwise_abs": 0.0,
+    "probability_mass_error": 1e-11
+  },
+  "software": {
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+    "compile_flags": "-O3 -march=native -std=c++17",
+    "python": "3.11.7",
+    "numpy": "1.26.3",
+    "matplotlib": "3.7.3"
+  }
+}

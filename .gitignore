@@ -1,0 +1,30 @@
+# Build artefacts and scratch -- regenerate with `bash reproduce.sh`.
+logs/
+*.so
+*.o
+
+# Compiled engine
+logs/bellman_dp
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Editor / notebook noise
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*~
+
+# Never commit an acceptance report as if it were frozen: it is regenerated on
+# every run.  The *frozen* artefacts are MANIFEST.sha256 and
+# expected_outputs.sha256, both of which are tracked on purpose.
+validation/validation_report.json
+validation/validation_report.md
+
+# Opt-in diagnostics (2.8 MB, regenerate with `reproduce.sh --diagnostics`)
+data/diagnostics/

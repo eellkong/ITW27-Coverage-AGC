@@ -1,0 +1,13 @@
+# Runtime dependencies for reproducing Figure 1.
+#
+# Versions below are the ones the accepted figure was produced with
+# (also recorded in config/fig1_config.json).  numpy and matplotlib are the only
+# Python packages needed; the CT/AA engine is C++ and needs a C++17 compiler.
+#
+#   python3 -m pip install -r requirements.txt
+#
+# Verified with:
+#   Python 3.11.7, numpy 1.26.3, matplotlib 3.7.3, g++ 11.4.0
+
+numpy==1.26.3
+matplotlib==3.7.3

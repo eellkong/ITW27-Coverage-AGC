@@ -1,0 +1,29 @@
+# Accepted outputs of the fig1_cyclic pipeline.
+#
+# These are the values the consolidation was required to preserve bit-for-bit.
+# `sha256sum -c expected_outputs.sha256` verifies the current contents against
+# them; src/validate.py runs exactly that check (acceptance criterion V3) and
+# emits one sub-check per line.
+#
+# This file is deliberately SEPARATE from MANIFEST.sha256.  reproduce.sh
+# regenerates MANIFEST.sha256 from whatever the current run produced, so the
+# manifest cannot serve as the oracle; this file is static and is itself frozen
+# by the manifest (acceptance criterion V6).
+#
+# Only outputs are listed.  data/cyclic_assignment_M12_K12_d4.csv is an INPUT,
+# not an output; its hash is asserted by src/fig1_common.load_assignment().
+# The PDF is absent because it carries a run-varying /CreationDate; its
+# date-masked hash lives in config/fig1_config.json under
+# "accepted_pdf_sha256_masked" (acceptance criterion V5).
+#
+# Lines beginning with '#' are ignored; every other line must be
+# "<sha256>  <path>".  V3 FAILS if this file lists no entries at all.
+922c981fdcb462b99bd3ad2d7ff966e4dce39376a604db2e454d06ae97aa2b83  data/ct_supported_points.csv
+087ac3731e0962436838ad04362e381bbbf17fcadff377dc089d06776d0564d7  data/aa_supported_points.csv
+01dc2ef770d35adb80d13834b98fa79b2e9a8b02d31470a339db56d1d3637ccf  data/normalized_linear_decoder_cyclic_points.csv
+0e25b1486b5c8e87adb0a619c453c58e09cb38594ed932ee5a8e5e862c6f1cae  data/normalization_constrained_optimal_decoder_cyclic_points.csv
+224947e0b78dcaa27aaa97128e7842817606fc3e50671cf7c3c8fd41be1e05ba  data/normalized_prgc_cyclic_points.csv
+1d922a36dcefe4c9d8b100361872f80459fc7312127d18fb42aa578ee2ac793a  data/cyclic_benchmark_points.csv
+812feec65a03b90d92e0e7f336feaf6422918eec14852ba5937c3d0bc051f816  data/agc_od_plot_selection.csv
+ded665302f29e91fb80629b864608ef98d7848dfec1981a0c07b59d7dab7f213  data/single_AA_inset_selection.csv
+1a97657ae281838f04be536cb6018c9153ca0b6cda04bc253d27c598eb6bc23a  figure/fig1.png

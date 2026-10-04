@@ -1,0 +1,68 @@
+AA-AGC
+Copyright 2026 llk
+
+This product includes software developed as part of the paper
+"Coverage- and Assignment-Aware Approximate Gradient Coding: Optimal
+Error--Delay Tradeoffs".
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+
+Provenance of the compared constructions
+=======================================
+
+The repository contains two kinds of code, and the distinction matters if you
+reuse any of it.
+
+1. ORIGINAL WORK OF THIS PAPER
+   ---------------------------
+   `src/engine/bellman_dp.cpp`, `src/gradient_coding/build_operating_points.py`,
+   `src/gradient_coding/config.py`, `src/gradient_coding/figure.py`,
+   `src/gradient_coding/validate.py`, `tests/`, and the pipeline itself.
+   These implement the two proposed stopping policies -- coverage-triggered (CT)
+   and assignment-aware (AA) -- and are covered by the Apache License above.
+
+   Neither the authors of this paper nor their institutions claim any rights
+   over the third-party constructions described below; the licence covers only
+   item 1.
+
+
+2. REIMPLEMENTATIONS OF PUBLISHED CONSTRUCTIONS
+   --------------------------------------------
+   To place the proposed policies on the same footing as prior work, three
+   published constructions were re-implemented from the mathematics stated in
+   the respective papers. No code, text, or figure was copied from either
+   source; the implementations were written from the constructions as stated,
+   and each module cites the section or theorem it implements.
+
+   * `src/gradient_coding/benchmarks/raviv_agc.py`
+       AGC-LD (linear decoder) and AGC-OD (normalisation-constrained optimal
+       decoder).
+       Netanel Raviv, Itzhak Tamo, Rashish Tandon, Alexandros G. Dimakis,
+       "Gradient Coding From Cyclic MDS Codes and Expander Graphs",
+       IEEE Transactions on Information Theory 66(12):7475-7494, 2020.
+       Constructs: Sec. VI eq. (4) with a(K) = 1 + u_K and B = A_G/d (linear
+       decoder); Sec. VII-A eq. (6) (optimal decoder).
+
+   * `src/gradient_coding/benchmarks/sarmasarkar_prgc.py`
+       PR-GC (partial-recovery gradient coding).
+       Sahasrajit Sarmasarkar, V. Lalitha, Nikhil Karamchandani,
+       "On Gradient Coding With Partial Recovery",
+       IEEE Transactions on Communications 71(2):644-659, 2023.
+       Constructs: Sec. V Def. 5 (cyclic assignment) and Thm. 4 (one message
+       per worker, disjoint-family decoding); Sec. V Thm. 5-6 for the
+       admissibility classification in `data/prgc_excluded_configs.csv`.
+
+   Both source works are cited here for attribution. Their authors are not
+   contributors to this repository, do not endorse it, and retain all rights
+   in their own publications and in any intellectual property they may hold in
+   the constructions they published. Nothing in this NOTICE extends the Apache
+   License to them.
+
+
+3. A note on scope
+   ----------------
+   The reconstructions were derived from the equations and theorems in the
+   cited publications. Mathematical formulas, algorithms and methods of
+   operation are not copyrightable subject matter; what is copyrightable in
+   those papers is their prose and figures, neither of which is reproduced here.
