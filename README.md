@@ -14,7 +14,7 @@ are in the paper; this README only says how to run the code and how to check it.
 
 ```bash
 python3 -m pip install -r requirements.txt    # numpy, matplotlib
-bash reproduce.sh                             # ~4 s, exits non-zero on any failure
+bash reproduce.sh                             # 7-10 s, exits non-zero on any failure
 ```
 
 Needs `g++` (C++17) and `python3 >= 3.11`. Installation is optional —
@@ -33,7 +33,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 `LD_PRELOAD` shim that logs every file the pipeline opens and fails if anything
 outside this directory was read; `--no-audit` disables it.
 
-The last line is the one that matters scientifically. `tests/reference_ct.py`
+The `unittest` line is the one that matters scientifically. `tests/reference_ct.py`
 is a **separately written, exact-arithmetic** implementation of the stopping
 problem — forward probability propagation in rationals, against the engine's
 backward dynamic program. The other checks only confirm you obtained the same
@@ -57,8 +57,7 @@ expected_outputs.sha256          accepted hashes (the acceptance oracle)
 ```
 
 Each of `data/*.csv` is produced by the pipeline; `data/cyclic_assignment_M12_K12_d4.csv`
-is the only input. `figure/fig1_benchmarks_only.*` and `DEVELOPMENT.md` from earlier
-revisions of this package were removed as unused.
+is the only input.
 
 ## Provenance
 
@@ -72,14 +71,12 @@ theorem it implements. Full bibliographic detail, and an explicit statement that
 the Apache licence does not extend to the original authors of those
 constructions, is in [NOTICE](NOTICE).
 
-## Notes
+## A note on PR-GC
 
-- **PR-GC contributes only three operating points**, because Theorem 4 of its
-  source paper admits a single-message cyclic scheme only when
-  `s + 1 + beta - n` equals `d` and divides `beta`. All nine candidate settings
-  are listed with reasons in `data/prgc_excluded_configs.csv`.
-- `H_n` is accumulated in float64 rather than exactly rounded. This is
-  deliberate: the accepted figure's inputs were produced that way, and rounding
-  exactly shifts several delays by 1 ulp, which would break bit-identity.
-  `config.harmonic_exact()` gives the exact value, and the two are tested to
-  agree to `1e-15`.
+PR-GC contributes only **three** operating points to the figure. Theorem 4 of
+its source paper admits a single-message cyclic scheme only when
+`s + 1 + beta - n` equals `d` and divides `beta`; under this setting
+(`M = K = 12`, `d = 4`) that leaves exactly `(beta, s, j) = (4,11,1), (8,7,5),
+(12,3,9)`. The other six candidates exist only at communication load 2, which
+would change the communication model, and three are outright inadmissible. All
+nine are listed with reasons in `data/prgc_excluded_configs.csv`.
