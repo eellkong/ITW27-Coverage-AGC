@@ -112,7 +112,7 @@ PKG = Path.cwd()
 # so freezing it in the manifest is what stops it from being edited to match a
 # broken run (acceptance check V6).  data/diagnostics/ is excluded because it is
 # opt-in via --diagnostics and is never validated.
-SKIP_DIRS = {"logs", "__pycache__"}
+SKIP_DIRS = {"logs", "__pycache__", ".git", ".ipynb_checkpoints"}
 SKIP_FILES = {"MANIFEST.sha256", "validation_report.json", "validation_report.md",
               "audit_only_exact_frontier.json"}
 GENERATED_TOP = {"figure"}
