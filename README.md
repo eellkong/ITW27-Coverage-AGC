@@ -1,4 +1,4 @@
-# Reproduction code for Figure 1 of Coverage- and Assignment-Aware Approximate Gradient Coding
+# Reproduction code for Figure 1
 
 ![Figure 1](figure/fig1.png)
 
