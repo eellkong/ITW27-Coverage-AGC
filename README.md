@@ -1,7 +1,4 @@
-# AA-AGC
-
-Reproduction code for Figure 1 of *Coverage- and Assignment-Aware Approximate
-Gradient Coding: Optimal Error–Delay Tradeoffs*.
+# Reproduction code for Figure 1 
 
 ![Figure 1](figure/fig1.png)
 
