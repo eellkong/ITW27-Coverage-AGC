@@ -69,14 +69,6 @@ The three compared constructions in `src/gradient_coding/benchmarks/` are
 or figure was copied from either source, and each module cites the section or
 theorem it implements. Full bibliographic detail, and an explicit statement that
 the Apache licence does not extend to the original authors of those
-constructions, is in [NOTICE](NOTICE).
-
-## A note on PR-GC
-
-PR-GC contributes only **three** operating points to the figure. Theorem 4 of
-its source paper admits a single-message cyclic scheme only when
-`s + 1 + beta - n` equals `d` and divides `beta`; under this setting
-(`M = K = 12`, `d = 4`) that leaves exactly `(beta, s, j) = (4,11,1), (8,7,5),
-(12,3,9)`. The other six candidates exist only at communication load 2, which
-would change the communication model, and three are outright inadmissible. All
-nine are listed with reasons in `data/prgc_excluded_configs.csv`.
+constructions, is in [NOTICE](NOTICE) — together with a note on why the PR-GC
+series contributes only the three operating points its source construction
+admits under this setting.

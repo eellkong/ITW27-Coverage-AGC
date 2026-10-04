@@ -53,6 +53,22 @@ reuse any of it.
        per worker, disjoint-family decoding); Sec. V Thm. 5-6 for the
        admissibility classification in `data/prgc_excluded_configs.csv`.
 
+       Admissible settings, and why the figure shows only three PR-GC operating
+       points.  Thm. 4 admits a single-message cyclic scheme only when
+       `r = s + 1 + beta - n` equals `d` AND divides `beta`, where
+       `beta = ceil(alpha n)` is the number of recovered blocks.  Under this
+       repository's setting (`M = K = 12`, `d = r = 4`) that leaves exactly
+       three: `(beta, s, j) = (4,11,1)`, `(8,7,5)`, `(12,3,9)`.  Six further
+       candidates satisfy the divisibility condition but exist only at
+       communication load 2 (Thm. 6), which would change the communication model
+       and is therefore excluded; three more are inadmissible because `s > n`, or
+       because `j = 0` leaves no message for the master.  All nine are enumerated
+       with reasons in `data/prgc_excluded_configs.csv`.
+
+       PR-GC consequently cannot be interpolated into a curve, and the three
+       plotted points are the full set the source construction permits here --
+       not a selection made by this implementation.
+
    Both source works are cited here for attribution. Their authors are not
    contributors to this repository, do not endorse it, and retain all rights
    in their own publications and in any intellectual property they may hold in
