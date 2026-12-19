@@ -1,6 +1,4 @@
-# Coverage-Driven Error–Delay Optimization in Approximate Gradient Coding
-
-Reproduction code for Figure 1 (accepted to the **IEEE Information Theory Workshop, ITW 2027**).
+# Reproduction code for Figure 1
 
 ![Figure 1](figure/fig1.png)
 
