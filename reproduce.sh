@@ -36,8 +36,14 @@ done
 
 export PYTHONPATH="$PKG/src${PYTHONPATH:+:$PYTHONPATH}"
 
-M=12; K=12; D=4; R=4; BMIN=4; L_PUB=10000
-ASG="data/cyclic_assignment_M12_K12_d4.csv"
+read -r M K D R RHO MU BMIN L_PUB ASG < <(python3 - <<'PY'
+import json
+c = json.load(open("config/fig1_config.json"))
+s, aa, asg = c["system"], c["assignment_aware"], c["assignment"]
+print(s["M"], s["K"], s["d"], s["r"], s["rho"], s["mu"], s["b_min"],
+      aa["published_L"], asg["file"])
+PY
+)
 ENGINE="logs/bellman_dp"
 
 step() { printf '\n=== %s ===\n' "$1"; }
@@ -74,7 +80,7 @@ g++ -O3 -march=native -std=c++17 src/engine/bellman_dp.cpp -o "$ENGINE" \
     || die "engine compilation failed"
 echo "  built $ENGINE  (flags: -O3 -march=native -std=c++17)"
 
-ENG=("$ENGINE" --M "$M" --K "$K" --d "$D" --r "$R" --rho 1.0 --mu 1.0
+ENG=("$ENGINE" --M "$M" --K "$K" --d "$D" --r "$R" --rho "$RHO" --mu "$MU"
      --bmin "$BMIN" --assign-csv "$ASG")
 
 # ------------------------------------------------------- 2. CT and AA solving

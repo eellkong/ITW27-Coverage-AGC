@@ -17,7 +17,8 @@ A frozen-output comparison (``validate.py``) proves the code still produces the
 published numbers.  It cannot prove those numbers are right.  That is what this
 suite is for.
 
-Standard library only -- no pytest required.
+Uses unittest (no pytest required); numpy is required for the AGC benchmark
+and frontier interpolation tests.
 """
 from __future__ import annotations
 
@@ -170,7 +171,7 @@ class TestPaperStatements(unittest.TestCase):
     """Closed forms and bounds stated in the paper, checked against the engine."""
 
     def test_paper_equation_for_expected_delay(self):
-        """main.tex eq. (31): E[tau] = sum_j p_j (rho + (H_M - H_{M-j})/mu)."""
+        """draft.pdf eq. (7): E[tau] = sum_j p_j (rho + (H_M - H_{M-j})/mu)."""
         M = K = C.M
         cov, cnt = coverage_table(M, K, C.D)
         for b in (C.BMIN, 2 * C.BMIN, K):
@@ -179,7 +180,6 @@ class TestPaperStatements(unittest.TestCase):
             cdf = [0.0] + [Nj[j] / len(list(itertools.combinations(range(M), j)))
                            for j in range(1, M + 1)]
             p = {j: cdf[j] - cdf[j - 1] for j in range(1, M + 1)}
-            p[1] = Nj[1] / M
             self.assertAlmostEqual(sum(p.values()), 1.0, 12)
             tau = sum(p[j] * (C.RHO + float(C.harmonic_exact(M)
                                              - C.harmonic_exact(M - j)) / C.MU)
@@ -220,7 +220,7 @@ class TestPaperStatements(unittest.TestCase):
         self.assertEqual(lhs, M * 2 ** (M - 1))
 
     def test_breakpoint_closed_form(self):
-        """Sec. V-C: lambda* = [1 + mu r (|C|^-1 - K^-1)]^-1 is where the
+        """Sec. V-B: lambda* = [1 + mu r (|C|^-1 - K^-1)]^-1 is where the
         engine's decision at |S| = M-r actually flips."""
         M = K = 12
         r, mu = 4, 1.0          # local names only: never assign to C.*
@@ -359,20 +359,8 @@ class TestFigureDataIntegrity(unittest.TestCase):
                           for r in csv.DictReader(
                               (C.DATA / p).read_text().splitlines()))
 
-        def hull(p):
-            env = []
-            for q in sorted(p):
-                while len(env) >= 2:
-                    a, b = env[-2], env[-1]
-                    if (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) <= 0:
-                        env.pop()
-                    else:
-                        break
-                env.append(q)
-            return env
-
-        ct = hull(pts("ct_supported_points.csv"))
-        aa = hull(pts("aa_supported_points.csv"))
+        ct = C.lower_hull(pts("ct_supported_points.csv"))
+        aa = C.lower_hull(pts("aa_supported_points.csv"))
         for name in ("normalized_linear_decoder_cyclic_points.csv",
                      "normalization_constrained_optimal_decoder_cyclic_points.csv",
                      "normalized_prgc_cyclic_points.csv"):

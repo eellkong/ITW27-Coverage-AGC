@@ -3,7 +3,7 @@
 
 Inputs (all under data/, all produced by the solvers in this package)
     ct_supported_points.csv    9 deterministic CT points, b = 4..12
-    aa_supported_points.csv   13 distinct supported AA points (L = 10^4 sweep)
+    aa_supported_points.csv   13 distinct supported AA points (L = 10^5 sweep)
     normalized_linear_decoder_cyclic_points.csv                    AGC-LD, j = 1..12
     normalization_constrained_optimal_decoder_cyclic_points.csv    AGC-OD, j = 1..12
     normalized_prgc_cyclic_points.csv                              PR-GC,  j = 1,5,9
@@ -50,7 +50,8 @@ from matplotlib.lines import Line2D
 from mpl_toolkits.axes_grid1.inset_locator import mark_inset
 
 from gradient_coding.config import (
-    DATA, DPI, FIG, INSET_RECT, INSET_XPAD, INSET_YPAD,
+    BMIN, DATA, DPI, FIG, FIGSIZE, INSET_RECT, INSET_XPAD, INSET_YPAD,
+    ZERO_TOL, lower_hull,
 )
 
 # ---- presentation constants (unchanged from the accepted figure) --------------
@@ -65,7 +66,6 @@ OD_MARKER = dict(marker="D", ms=4.3, mfc=OD_COLOR, mec=OD_COLOR, mew=0.0)
 PRGC_MARKER = dict(marker="p", ms=8.0, mfc="none", mec=PRGC_COLOR, mew=1.2)
 LINE_LW = 1.2                    # same linewidth for all five methods
 DASH = (0, (5, 3))               # clearly visible dashed pattern for benchmarks
-ZERO_TOL = 1e-12                 # same numerical zero tolerance as validation
 
 LABELS = {
     "coverage": "CT",      # displayed legend label; method identifier: Ours-CT
@@ -78,32 +78,20 @@ LABELS = {
 
 def read_ours():
     """CT and AA supported operating points, both sorted by delay."""
-    ct = sorted((float(r["expected_delay"]), float(r["expected_error"]))
-                for r in csv.DictReader(open(DATA / "ct_supported_points.csv")))
-    aa = sorted((float(r["expected_delay"]), float(r["expected_error"]))
-                for r in csv.DictReader(open(DATA / "aa_supported_points.csv")))
+    with open(DATA / "ct_supported_points.csv") as f:
+        ct = sorted((float(r["expected_delay"]), float(r["expected_error"]))
+                    for r in csv.DictReader(f))
+    with open(DATA / "aa_supported_points.csv") as f:
+        aa = sorted((float(r["expected_delay"]), float(r["expected_error"]))
+                    for r in csv.DictReader(f))
     return np.array(ct), np.array(aa)
 
 
 def read_points(name):
-    rows = list(csv.DictReader(open(DATA / name)))
+    with open(DATA / name) as f:
+        rows = list(csv.DictReader(f))
     return [(int(r["j"]), float(r["expected_delay"]),
              float(r["expected_coefficient_error"]), r) for r in rows]
-
-
-def lower_hull(points):
-    pts = sorted(points)
-    env = []
-    for p in pts:
-        while len(env) >= 2:
-            a, b = env[-2], env[-1]
-            cross = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
-            if cross <= 0.0:
-                env.pop()
-            else:
-                break
-        env.append(p)
-    return env
 
 
 def plot_benchmark_frontier(ax, pts, color, zorder):
@@ -152,7 +140,7 @@ def find_single_aa_intervals(ct, aa, tol=1e-12):
             continue
         j = aa.index(inside[0])
         intervals.append({
-            "b_left": i + 4, "b_right": i + 5,
+            "b_left": i + BMIN, "b_right": i + BMIN + 1,
             "left": (dl, el), "aa": (d, e), "right": (dr, er),
             "prev_aa": aa[j - 1], "next_aa": aa[j + 1],
             "chord_at_aa": chord, "separation": sep,
@@ -204,7 +192,7 @@ def draw_base_panel(ax, cov, aware, single_aa):
 
 
 def build_combined(cov, aware, single_aa):
-    fig, ax = plt.subplots(figsize=(7.6, 5.9))
+    fig, ax = plt.subplots(figsize=FIGSIZE)
     fig.subplots_adjust(left=0.10, right=0.985, bottom=0.12, top=0.925)
     draw_base_panel(ax, cov, aware, single_aa)
     ld = single_aa["ld"]

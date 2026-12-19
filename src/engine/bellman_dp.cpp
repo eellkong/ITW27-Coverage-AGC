@@ -1,4 +1,4 @@
-// pareto_grid.cpp — coverage-triggered (CT) and assignment-aware (AA) engine.
+// bellman_dp.cpp — coverage-triggered (CT) and assignment-aware (AA) engine.
 //
 // Solves, exactly, the two protocols of the paper:
 //   * CT: stop at the first completion count j with |C(S_j)| >= b.
@@ -76,7 +76,6 @@ struct Engine {
     vector<vector<int>> layers;        // popcount -> states
     vector<ld> V, E, D;
     vector<unsigned char> stop;
-    ld last_oracle_seconds = 0;
 
     // ---- construction -----------------------------------------------------
     void init(const vector<unsigned>& masks) {
@@ -423,20 +422,14 @@ int main(int argc, char** argv) {
         int L = scanL > 0 ? scanL : 1000;
         struct Pt { ld E, D, lam; };
         vector<Pt> pts;
-        unordered_set<uint64_t> seen;
-        seen.reserve(4096);
+        set<pair<ld, ld>> seen;
         long long calls = 0;
         for (int q = 1; q < L; ++q) {
             ld x = (ld)q / (ld)L;                      // uniform grid in (0,1)
             eng.solve(x, !no_tie);                     // weighted Bellman problem
             ld E0 = eng.E[0], D0 = eng.D[0];           // returned protocol values
-            uint64_t h = 1469598103934665603ULL;
-            const unsigned char* pe = (const unsigned char*)&E0;
-            const unsigned char* pd = (const unsigned char*)&D0;
-            for (size_t i = 0; i < sizeof(ld); ++i) { h ^= pe[i]; h *= 1099511628211ULL; }
-            for (size_t i = 0; i < sizeof(ld); ++i) { h ^= pd[i]; h *= 1099511628211ULL; }
             ++calls;
-            if (seen.insert(h).second) pts.push_back({E0, D0, x});
+            if (seen.insert({E0, D0}).second) pts.push_back({E0, D0, x});
         }
         sort(pts.begin(), pts.end(),
              [](const Pt& a, const Pt& b) { return a.E > b.E; });

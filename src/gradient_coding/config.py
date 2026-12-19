@@ -20,56 +20,50 @@ from fractions import Fraction
 from pathlib import Path
 
 #: ``<repo>/src``
-SRC = Path(__file__).resolve().parent.parent
+_SRC = Path(__file__).resolve().parent.parent
 #: ``<repo>`` -- the package root
-PKG = SRC.parent
+PKG = _SRC.parent
 
 CONFIG = PKG / "config" / "fig1_config.json"
 DATA = PKG / "data"
 FIG = PKG / "figure"
 VAL = PKG / "validation"
-LOGS = PKG / "logs"
-EXPECTED = PKG / "expected_outputs.sha256"
-ENGINE_SRC = SRC / "engine" / "bellman_dp.cpp"
-AUDIT_SRC = SRC / "audit" / "cleanroom_audit.c"
-ENGINE_BIN = LOGS / "bellman_dp"
+_LOGS = PKG / "logs"
+ENGINE_BIN = _LOGS / "bellman_dp"
 
 _CFG = json.loads(CONFIG.read_text())
 
 # ---- system parameters -------------------------------------------------------
-SYS = _CFG["system"]
-M = int(SYS["M"])
-K = int(SYS["K"])
-D = int(SYS["d"])
-R = int(SYS["r"])
-RHO = float(SYS["rho"])
-MU = float(SYS["mu"])
-BMIN = int(SYS["b_min"])
+_SYS = _CFG["system"]
+M = int(_SYS["M"])
+K = int(_SYS["K"])
+D = int(_SYS["d"])
+R = int(_SYS["r"])
+RHO = float(_SYS["rho"])
+MU = float(_SYS["mu"])
+BMIN = int(_SYS["b_min"])
 
 # ---- assignment --------------------------------------------------------------
 ASSIGN_CSV = PKG / _CFG["assignment"]["file"]
 ASSIGN_SHA = _CFG["assignment"]["sha256"]
 
 # ---- construction parameters -------------------------------------------------
-CT = _CFG["coverage_triggered"]
-AA = _CFG["assignment_aware"]
-L_PUB = int(AA["published_L"])
-L_VALIDATION = [int(x) for x in AA["validation_only_L"]]
-AA_BMIN = int(AA["b_min_for_aa"])
+_AA = _CFG["assignment_aware"]
+L_PUB = int(_AA["published_L"])
+AA_BMIN = int(_AA["b_min_for_aa"])
 
 # ---- figure ------------------------------------------------------------------
-FIGR = _CFG["figure"]
-FIGSIZE = tuple(FIGR["figure_size_inches"])
-DPI = int(FIGR["dpi"])
-INSET_RECT = list(FIGR["inset_axes_rect"])
-INSET_XPAD = float(FIGR["inset_padding"]["x_fraction_of_interval"])
-INSET_YPAD = float(FIGR["inset_padding"]["y_fraction_of_span"])
+_FIGR = _CFG["figure"]
+FIGSIZE = tuple(_FIGR["figure_size_inches"])
+DPI = int(_FIGR["dpi"])
+INSET_RECT = list(_FIGR["inset_axes_rect"])
+INSET_XPAD = float(_FIGR["inset_padding"]["x_fraction_of_interval"])
+INSET_YPAD = float(_FIGR["inset_padding"]["y_fraction_of_span"])
 
 # ---- tolerances --------------------------------------------------------------
-TOL = _CFG["tolerances"]
+_TOL = _CFG["tolerances"]
 ZERO_TOL = float(_CFG["benchmarks"]["zero_tolerance"])
-MASS_TOL = float(TOL["probability_mass_error"])
-VERTEX_TOL = float(TOL["vertex_match_abs"])
+MASS_TOL = float(_TOL["probability_mass_error"])
 
 
 def sha256(path: Path) -> str:
@@ -104,6 +98,26 @@ _HM = harmonic(M)
 def expected_delay(j: int) -> float:
     """E[tau_j] = rho + (H_M - H_{M-j})/mu, with rho counted exactly once."""
     return RHO + (_HM - harmonic(M - j)) / MU
+
+
+def lower_hull(points) -> list[tuple[float, float]]:
+    """Lower convex hull of (delay, error) points, left to right.
+
+    A cross product <= 0 pops the middle point so only strictly convex
+    (supported) corners survive.
+    """
+    pts = sorted((float(d), float(e)) for d, e in points)
+    env: list[tuple[float, float]] = []
+    for p in pts:
+        while len(env) >= 2:
+            a, b = env[-2], env[-1]
+            cross = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+            if cross <= 0.0:
+                env.pop()
+            else:
+                break
+        env.append(p)
+    return env
 
 
 def coverage_matrix() -> list[list[int]]:
@@ -154,8 +168,7 @@ if __name__ == "__main__":
     print(f"d, r         : {D}, {R}   (Md = {M * D}, Kr = {K * R})")
     print(f"rho, mu      : {RHO}, {MU}")
     print(f"b_min        : {BMIN}  (CT thresholds b = {BMIN}..{K}; AA b_min = {AA_BMIN})")
-    print(f"AA grid      : lambda_q = q/L, L = {L_PUB} "
-          f"(step {1 / L_PUB:g}); validation only {L_VALIDATION}")
+    print(f"AA grid      : lambda_q = q/L, L = {L_PUB} (step {1 / L_PUB:g})")
     print(f"assignment   : {ASSIGN_CSV.relative_to(PKG)}  sha256 OK, cyclic closed form OK")
     print(f"E[tau_1]     : {expected_delay(1):.17g}")
     print(f"E[tau_{M}]     : {expected_delay(M):.17g}")

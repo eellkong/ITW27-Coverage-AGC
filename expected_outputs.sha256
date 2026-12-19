@@ -2,7 +2,7 @@
 #
 # These are the values the consolidation was required to preserve bit-for-bit.
 # `sha256sum -c expected_outputs.sha256` verifies the current contents against
-# them; src/validate.py runs exactly that check (acceptance criterion V3) and
+# them; gradient_coding/validate.py runs exactly that check (acceptance criterion V3) and
 # emits one sub-check per line.
 #
 # This file is deliberately SEPARATE from MANIFEST.sha256.  reproduce.sh
@@ -11,7 +11,7 @@
 # by the manifest (acceptance criterion V6).
 #
 # Only outputs are listed.  data/cyclic_assignment_M12_K12_d4.csv is an INPUT,
-# not an output; its hash is asserted by src/fig1_common.load_assignment().
+# not an output; its hash is asserted by gradient_coding.config.load_assignment().
 # The PDF is absent because it carries a run-varying /CreationDate; its
 # date-masked hash lives in config/fig1_config.json under
 # "accepted_pdf_sha256_masked" (acceptance criterion V5).
@@ -19,7 +19,7 @@
 # Lines beginning with '#' are ignored; every other line must be
 # "<sha256>  <path>".  V3 FAILS if this file lists no entries at all.
 922c981fdcb462b99bd3ad2d7ff966e4dce39376a604db2e454d06ae97aa2b83  data/ct_supported_points.csv
-087ac3731e0962436838ad04362e381bbbf17fcadff377dc089d06776d0564d7  data/aa_supported_points.csv
+a2ee3c234ccf375b1cdf56615289faa42114df91e69a71ed2bfc62afcf3211ba  data/aa_supported_points.csv
 01dc2ef770d35adb80d13834b98fa79b2e9a8b02d31470a339db56d1d3637ccf  data/normalized_linear_decoder_cyclic_points.csv
 0e25b1486b5c8e87adb0a619c453c58e09cb38594ed932ee5a8e5e862c6f1cae  data/normalization_constrained_optimal_decoder_cyclic_points.csv
 224947e0b78dcaa27aaa97128e7842817606fc3e50671cf7c3c8fd41be1e05ba  data/normalized_prgc_cyclic_points.csv

@@ -19,8 +19,9 @@ Definitions implemented here
   positive weighting of the bi-objective problem.  The convex frontier is then
   obtained by protocol-level randomization between adjacent supported points.
 * Coverage-triggered (CT) points are already deterministic: one point per
-  integer threshold b = b_min..K.  No deduplication is needed, but the hull
-  filter is applied anyway so the two families are treated identically.
+  integer threshold b = b_min..K.  All deterministic threshold points are written
+  to ``data/ct_supported_points.csv``, and lower-convex-hull membership is
+  computed and reported for both CT and AA.
 * Assignment-aware (AA) points come from the uniform-lambda sweep and are
   deduplicated by the engine on the exact (E, D) pair; here they are additionally
   labelled with hull membership.
@@ -33,29 +34,7 @@ from __future__ import annotations
 
 import csv
 
-import numpy as np
-
-from gradient_coding.config import BMIN, DATA, K, VAL
-
-
-def lower_hull(d, e):
-    """Lower convex hull of the (delay, error) points, left to right.
-
-    Returns the hull vertices in increasing delay.  A cross product <= 0 pops the
-    middle point, i.e. only strictly convex (supported) corners survive.
-    """
-    pts = sorted(zip(np.asarray(d).tolist(), np.asarray(e).tolist()))
-    env = []
-    for p in pts:
-        while len(env) >= 2:
-            a, b = env[-2], env[-1]
-            cross = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
-            if cross <= 0.0:
-                env.pop()
-            else:
-                break
-        env.append(p)
-    return env
+from gradient_coding.config import BMIN, DATA, K, VAL, lower_hull
 
 
 def fmt(x: float) -> str:
@@ -64,8 +43,10 @@ def fmt(x: float) -> str:
 
 def main() -> None:
     VAL.mkdir(exist_ok=True)
-    ct_raw = list(csv.DictReader(open(DATA / "cr_points_cyclic.csv")))
-    aa_raw = list(csv.DictReader(open(DATA / "aa_points_cyclic.csv")))
+    with open(DATA / "cr_points_cyclic.csv") as f:
+        ct_raw = list(csv.DictReader(f))
+    with open(DATA / "aa_points_cyclic.csv") as f:
+        aa_raw = list(csv.DictReader(f))
 
     # ---- completeness of the threshold family ------------------------------
     bs = sorted(int(r["b"]) for r in ct_raw)
@@ -80,7 +61,7 @@ def main() -> None:
     # ---- CT table -----------------------------------------------------------
     ct = sorted((float(r["expected_delay"]), float(r["expected_error"]), int(r["b"]))
                 for r in ct_raw)
-    ct_hull = set(lower_hull([p[0] for p in ct], [p[1] for p in ct]))
+    ct_hull = set(lower_hull((p[0], p[1]) for p in ct))
     with open(DATA / "ct_supported_points.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["b", "expected_delay", "expected_error"])
@@ -91,7 +72,7 @@ def main() -> None:
     # ---- AA table -----------------------------------------------------------
     aa = sorted((float(r["expected_delay"]), float(r["expected_error"]),
                  float(r["representative_lambda"])) for r in aa_raw)
-    aa_hull = set(lower_hull([p[0] for p in aa], [p[1] for p in aa]))
+    aa_hull = set(lower_hull((p[0], p[1]) for p in aa))
     with open(DATA / "aa_supported_points.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["expected_delay", "expected_error", "representative_lambda",

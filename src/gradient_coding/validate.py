@@ -23,12 +23,13 @@ validation/validation_report.json and a human-readable summary to
 validation/validation_report.md.
 
 Usage:
-    python3 src/validate.py                # all checks
-    python3 src/validate.py --skip v2      # skip the clean-room audit
+    PYTHONPATH=src python3 -m gradient_coding.validate                # all checks
+    PYTHONPATH=src python3 -m gradient_coding.validate --skip v2      # skip the clean-room audit
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -36,17 +37,15 @@ import subprocess
 from pathlib import Path
 
 from gradient_coding.config import (
-    AA_BMIN, ASSIGN_SHA, CONFIG, DATA, D, FIG, K, L_PUB, M, MASS_TOL, PKG, R, RHO,
-    MU, VAL, load_assignment,
+    AA_BMIN, ASSIGN_SHA, CONFIG, DATA, D, ENGINE_BIN, FIG, K, L_PUB, M,
+    MASS_TOL, PKG, R, RHO, MU, VAL, load_assignment,
 )
-
-import json as _json
 
 CHECKS: dict[str, dict] = {}
 
 
 def _cfg_figure() -> dict:
-    return _json.loads(CONFIG.read_text())["figure"]
+    return json.loads(CONFIG.read_text())["figure"]
 
 
 def record(name: str, ok: bool, **detail) -> bool:
@@ -77,6 +76,7 @@ def v1_manifest() -> bool:
 
 
 # --------------------------------------------------------------------------- V2
+_HOME = str(Path.home())
 ALLOWED_PREFIXES = (
     "/usr/", "/lib/", "/lib64/", "/bin/", "/sbin/", "/etc/", "/proc/", "/sys/",
     "/dev/", "/tmp/", "/run/", "/opt/conda/", "/usr/local/lib/python",
@@ -84,6 +84,8 @@ ALLOWED_PREFIXES = (
     # these are fontconfig's synthesized config and cache files.
     "/root/.config/fontconfig", "/root/.cache/fontconfig",
     "/root/.local/share/fonts", "/root/.fonts", "/root/.fontconfig",
+    f"{_HOME}/.config/fontconfig", f"{_HOME}/.cache/fontconfig",
+    f"{_HOME}/.local/share/fonts", f"{_HOME}/.fonts", f"{_HOME}/.fontconfig",
     "/usr/share/fonts", "/etc/fonts", "/var/cache/fontconfig",
 )
 def v2_cleanroom(log: Path) -> bool:
@@ -212,15 +214,14 @@ def v6_static_files_untracked() -> bool:
 
 
 # --------------------------------------------------------------------------- V7
-def v7_vertices(engine: Path, audit_json: Path) -> bool:
+def v7_vertices(audit_json: Path) -> bool:
     if not audit_json.exists():
         return record("v7_exact_vertices_match_lambda_grid", False,
                       note="validation/audit_only_exact_frontier.json missing")
     exact = json.loads(audit_json.read_text())
     ev = [(float(d), float(e)) for d, e in exact["vertices"]]
-    import csv as _csv
     grid = [(float(r["expected_delay"]), float(r["expected_error"]))
-            for r in _csv.DictReader((DATA / "aa_supported_points.csv").read_text().splitlines())]
+            for r in csv.DictReader((DATA / "aa_supported_points.csv").read_text().splitlines())]
     grid = sorted(set(grid))
     tol = 1e-12
     matched = sum(1 for g in grid
@@ -263,6 +264,9 @@ def v8_no_eg() -> bool:
 
 # --------------------------------------------------------------------------- V9
 def v9_normalization(engine: Path) -> bool:
+    if not engine.exists():
+        return record("v9_probability_normalization", False,
+                      note=f"engine binary not found at {engine}")
     asg = PKG / "data" / "cyclic_assignment_M12_K12_d4.csv"
     worst = 0.0
     cases = []
@@ -307,7 +311,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip", nargs="*", default=[],
                     help="check ids to skip, e.g. --skip v2")
-    ap.add_argument("--engine", default=str(PKG / "logs" / "pareto_grid"))
+    ap.add_argument("--engine", default=str(ENGINE_BIN))
     ap.add_argument("--cleanroom-log", default=str(PKG / "logs" / "cleanroom_file_audit.log"))
     args = ap.parse_args()
 
@@ -325,10 +329,10 @@ def main() -> int:
     v4_png()
     v5_pdf()
     v6_static_files_untracked()
-    if "v7" not in args.skip and engine.exists():
-        v7_vertices(engine, VAL / "audit_only_exact_frontier.json")
+    if "v7" not in args.skip:
+        v7_vertices(VAL / "audit_only_exact_frontier.json")
     v8_no_eg()
-    if "v9" not in args.skip and engine.exists():
+    if "v9" not in args.skip:
         v9_normalization(engine)
 
     results = {k: v["pass"] for k, v in CHECKS.items()}

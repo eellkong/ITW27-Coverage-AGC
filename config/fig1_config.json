@@ -1,6 +1,6 @@
 {
   "package": "AA-AGC",
-  "purpose": "Consecutive-cyclic Figure 1 of the coverage- and assignment-aware approximate gradient coding paper. Single source of truth for every numerical parameter.",
+  "purpose": "Consecutive-cyclic Figure 1 of 'Coverage-Driven Error-Delay Optimization in Approximate Gradient Coding'. Single source of truth for every numerical parameter.",
   "system": {
     "M": 12,
     "K": 12,
@@ -16,7 +16,7 @@
     "definition": "worker m covers blocks {m, m+1, m+2, m+3} mod 12",
     "file": "data/cyclic_assignment_M12_K12_d4.csv",
     "sha256": "9f4b7cb61ba5c1f84f973f9663589ca4d7287dc874ac6ee3144bb3c80c4ed136",
-    "note": "The engine ALWAYS reads this file and asserts it equals the closed form. Do not hand-edit."
+    "note": "The engine ALWAYS reads this file and checks it against the consecutive cyclic closed form (warning if non-cyclic). Do not hand-edit."
   },
   "coverage_triggered": {
     "thresholds": "every integer b = b_min..K, i.e. b = 4,5,...,12",
@@ -27,11 +27,11 @@
   "assignment_aware": {
     "weight": "min_pi lambda*E[e] + (1-lambda)*E[tau], lambda in (0,1)",
     "b_min_for_aa": 4,
-    "b_min_note": "The AA sweep uses the SAME b_min = 4 as CT. The paper's Fig. 1 must state this explicitly; the AA leftmost operating point coincides with the CT b=4 point.",
+    "b_min_note": "The AA sweep uses b_min = 4 (matching single-worker coverage d = 4; any b_min in 1..4 produces the identical frontier).",
     "published_grid": "uniform lambda_q = q/L, q = 1..L-1",
-    "published_L": 10000,
-    "published_step_size": 0.0001,
-    "validation_only_L": [100000, 1000000],
+    "published_L": 100000,
+    "published_step_size": 1e-05,
+    "validation_only_L": [1000000],
     "tie_break": "canonical: prefer stop at equality (lambda*e <= continue)",
     "post_processing": [
       "deduplicate operating points",
@@ -71,7 +71,7 @@
     "canonical": "figure/fig1.pdf and figure/fig1.png",
     "accepted_figure_png_sha256": "1a97657ae281838f04be536cb6018c9153ca0b6cda04bc253d27c598eb6bc23a",
     "accepted_pdf_sha256_masked": "ac2a96fd79032e01aa105c2012dc4977beda04d21a65382b54800a61fa8a0c38",
-    "pdf_hash_note": "the PDF carries a run-varying /CreationDate, so its accepted hash is computed after masking /CreationDate and /ModDate; see src/validate.py V5",
+    "pdf_hash_note": "the PDF carries a run-varying /CreationDate, so its accepted hash is computed after masking /CreationDate and /ModDate; see gradient_coding/validate.py V5",
     "baseline": "REMOVED 2026-10-04. The accepted figure hashes now live in this config (accepted_figure_png_sha256, accepted_pdf_sha256_masked) and in expected_outputs.sha256, so no copy of the previously accepted image is kept.",
     "inset_rule": "single_AA: adjacent CT intervals containing EXACTLY ONE strictly-interior AA point strictly below the CT randomization chord (tolerance 1e-12); the candidate with the largest vertical separation is selected",
     "inset_padding": {"x_fraction_of_interval": 0.05, "y_fraction_of_span": 0.10},

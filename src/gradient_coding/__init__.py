@@ -1,7 +1,7 @@
 """Coverage- and assignment-aware approximate gradient coding.
 
-Reference implementation for the numerical results of *Coverage- and
-Assignment-Aware Approximate Gradient Coding: Optimal Error--Delay Tradeoffs*.
+Reference implementation for the numerical results of *Coverage-Driven
+Error--Delay Optimization in Approximate Gradient Coding*.
 
 Layout
 ------
