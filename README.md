@@ -1,5 +1,7 @@
 # Reproduction code for Figure 1
 
+> **Paper status:** Official reproduction code for *"Coverage-Driven Error–Delay Optimization in Approximate Gradient Coding"*, accepted to the **IEEE Information Theory Workshop (ITW 2027)** *(camera-ready in preparation)*.
+
 ![Figure 1](figure/fig1.png)
 
 Everything in the figure is recomputed from scratch — the two proposed stopping
@@ -69,3 +71,14 @@ the Apache licence does not extend to the original authors of those
 constructions, is in [NOTICE](NOTICE) — together with a note on why the
 PR-GC series contributes only the three operating points its source
 construction admits under this setting.
+
+## Citation
+
+```bibtex
+@inproceedings{itw2027_coverage_agc,
+  title     = {Coverage-Driven Error--Delay Optimization in Approximate Gradient Coding},
+  booktitle = {Proc. IEEE Information Theory Workshop (ITW)},
+  year      = {2027},
+  note      = {To appear}
+}
+```

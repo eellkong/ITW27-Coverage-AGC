@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aa-agc"
+name = "itw27-coverage-agc"
 version = "1.0.0"
-description = "AA-AGC: coverage- and assignment-aware approximate gradient coding; exact CT/AA stopping policies and the Figure 1 reproduction"
+description = "Coverage-Driven Error-Delay Optimization in Approximate Gradient Coding (ITW 2027): exact CT/AA stopping policies and Figure 1 reproduction"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "llk" }]
+authors = [{ name = "The Authors" }]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/eellkong/AA-AGC"
+Repository = "https://github.com/eellkong/ITW27-Coverage-AGC"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
